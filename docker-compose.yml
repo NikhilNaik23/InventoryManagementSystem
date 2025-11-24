@@ -1,0 +1,148 @@
+version: '3.8'
+
+services:
+  # PostgreSQL for ItemService
+  postgres_item_db:
+    image: postgres:15-alpine
+    container_name: postgres_item_db
+    environment:
+      POSTGRES_DB: item_service_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_item_data:/var/lib/postgresql/data
+    networks:
+      - microservices-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # PostgreSQL for SupplierService
+  postgres_supplier_db:
+    image: postgres:15-alpine
+    container_name: postgres_supplier_db
+    environment:
+      POSTGRES_DB: supplier_service_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_supplier_data:/var/lib/postgresql/data
+    networks:
+      - microservices-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # PostgreSQL for TransactionService
+  postgres_transaction_db:
+    image: postgres:15-alpine
+    container_name: postgres_transaction_db
+    environment:
+      POSTGRES_DB: transaction_service_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_transaction_data:/var/lib/postgresql/data
+    networks:
+      - microservices-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ItemService
+  item-service:
+    build:
+      context: ./ItemService
+      dockerfile: Dockerfile
+    container_name: item-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_item_db:5432/item_service_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: root
+    ports:
+      - "8081:8081"
+    depends_on:
+      postgres_item_db:
+        condition: service_healthy
+    networks:
+      - microservices-network
+    restart: unless-stopped
+
+  # SupplierService
+  supplier-service:
+    build:
+      context: ./SupplierService
+      dockerfile: Dockerfile
+    container_name: supplier-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_supplier_db:5432/supplier_service_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: root
+    ports:
+      - "8082:8082"
+    depends_on:
+      postgres_supplier_db:
+        condition: service_healthy
+    networks:
+      - microservices-network
+    restart: unless-stopped
+
+  # TransactionService (depends on ItemService and SupplierService for RestTemplate calls)
+  transaction-service:
+    build:
+      context: ./TransactionService
+      dockerfile: Dockerfile
+    container_name: transaction-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_transaction_db:5432/transaction_service_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: root
+      ITEM_SERVICE_URL: http://item-service:8081
+      SUPPLIER_SERVICE_URL: http://supplier-service:8082
+    ports:
+      - "8083:8083"
+    depends_on:
+      postgres_transaction_db:
+        condition: service_healthy
+      item-service:
+        condition: service_started
+      supplier-service:
+        condition: service_started
+    networks:
+      - microservices-network
+    restart: unless-stopped
+
+  # PGAdmin for Database Management
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    networks:
+      - microservices-network
+    restart: unless-stopped
+
+volumes:
+  postgres_item_data:
+  postgres_supplier_data:
+  postgres_transaction_data:
+
+networks:
+  microservices-network:
+    driver: bridge
+

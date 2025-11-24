@@ -1,0 +1,306 @@
+{
+  "info": {
+    "name": "Inventory Tracking System - Microservices",
+    "description": "Complete API collection for testing the Inventory Tracking System microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "ItemService",
+      "item": [
+        {
+          "name": "Create Item",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop Dell XPS 15\",\n  \"quantity\": 100,\n  \"price\": 1299.99,\n  \"description\": \"High-performance laptop with Intel i7 processor\"\n}"
+            },
+            "url": {"raw": "http://localhost:8081/api/items", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "items"]}
+          }
+        },
+        {
+          "name": "Get All Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8081/api/items", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "items"]}
+          }
+        },
+        {
+          "name": "Get Item by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8081/api/items/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "items", "1"]}
+          }
+        },
+        {
+          "name": "Update Item",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop Dell XPS 15 - Updated\",\n  \"quantity\": 120,\n  \"price\": 1199.99,\n  \"description\": \"High-performance laptop - Sale Price\"\n}"
+            },
+            "url": {"raw": "http://localhost:8081/api/items/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "items", "1"]}
+          }
+        },
+        {
+          "name": "Update Item Quantity",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {"raw": "http://localhost:8081/api/items/1/quantity?quantityChange=50", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "items", "1", "quantity"], "query": [{"key": "quantityChange", "value": "50"}]}
+          }
+        },
+        {
+          "name": "ItemService Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8081/actuator/health", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["actuator", "health"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "SupplierService",
+      "item": [
+        {
+          "name": "Create Supplier",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tech Supplies Inc\",\n  \"contact\": \"+1-555-0123\",\n  \"location\": \"New York, USA\",\n  \"notes\": \"Premium electronics supplier with fast shipping\"\n}"
+            },
+            "url": {"raw": "http://localhost:8082/api/suppliers", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "suppliers"]}
+          }
+        },
+        {
+          "name": "Get All Suppliers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8082/api/suppliers", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "suppliers"]}
+          }
+        },
+        {
+          "name": "Get Supplier by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8082/api/suppliers/1", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "suppliers", "1"]}
+          }
+        },
+        {
+          "name": "Update Supplier",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tech Supplies Inc - Updated\",\n  \"contact\": \"+1-555-0124\",\n  \"location\": \"New York, USA\",\n  \"notes\": \"Premium electronics supplier - Preferred vendor\"\n}"
+            },
+            "url": {"raw": "http://localhost:8082/api/suppliers/1", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "suppliers", "1"]}
+          }
+        },
+        {
+          "name": "SupplierService Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8082/actuator/health", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["actuator", "health"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "TransactionService",
+      "item": [
+        {
+          "name": "Create Transaction - PURCHASE",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"PURCHASE\",\n  \"date\": \"2024-11-16T10:30:00\",\n  \"quantity\": 50,\n  \"itemId\": 1,\n  \"supplierId\": 1,\n  \"remarks\": \"Initial stock purchase for Q4 2024\"\n}"
+            },
+            "url": {"raw": "http://localhost:8083/api/transactions", "protocol": "http", "host": ["localhost"], "port": "8083", "path": ["api", "transactions"]}
+          }
+        },
+        {
+          "name": "Create Transaction - SALE",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"SALE\",\n  \"date\": \"2024-11-16T14:30:00\",\n  \"quantity\": 10,\n  \"itemId\": 1,\n  \"supplierId\": 1,\n  \"remarks\": \"Sold to corporate client\"\n}"
+            },
+            "url": {"raw": "http://localhost:8083/api/transactions", "protocol": "http", "host": ["localhost"], "port": "8083", "path": ["api", "transactions"]}
+          }
+        },
+        {
+          "name": "Create Transaction - RETURN",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"RETURN\",\n  \"date\": \"2024-11-16T16:00:00\",\n  \"quantity\": 2,\n  \"itemId\": 1,\n  \"supplierId\": 1,\n  \"remarks\": \"Customer return - defective items\"\n}"
+            },
+            "url": {"raw": "http://localhost:8083/api/transactions", "protocol": "http", "host": ["localhost"], "port": "8083", "path": ["api", "transactions"]}
+          }
+        },
+        {
+          "name": "Create Transaction - ADJUSTMENT",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"ADJUSTMENT\",\n  \"date\": \"2024-11-16T17:00:00\",\n  \"quantity\": -5,\n  \"itemId\": 1,\n  \"supplierId\": 1,\n  \"remarks\": \"Inventory audit adjustment - damaged stock\"\n}"
+            },
+            "url": {"raw": "http://localhost:8083/api/transactions", "protocol": "http", "host": ["localhost"], "port": "8083", "path": ["api", "transactions"]}
+          }
+        },
+        {
+          "name": "Get All Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8083/api/transactions", "protocol": "http", "host": ["localhost"], "port": "8083", "path": ["api", "transactions"]}
+          }
+        },
+        {
+          "name": "Get Transaction by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8083/api/transactions/1", "protocol": "http", "host": ["localhost"], "port": "8083", "path": ["api", "transactions", "1"]}
+          }
+        },
+        {
+          "name": "Get Transactions by Item ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8083/api/transactions/item/1", "protocol": "http", "host": ["localhost"], "port": "8083", "path": ["api", "transactions", "item", "1"]}
+          }
+        },
+        {
+          "name": "Get Transactions by Supplier ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8083/api/transactions/supplier/1", "protocol": "http", "host": ["localhost"], "port": "8083", "path": ["api", "transactions", "supplier", "1"]}
+          }
+        },
+        {
+          "name": "TransactionService Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8083/actuator/health", "protocol": "http", "host": ["localhost"], "port": "8083", "path": ["actuator", "health"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Complete Workflow Test",
+      "item": [
+        {
+          "name": "1. Create Item - Laptop",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop Dell XPS 15\",\n  \"quantity\": 100,\n  \"price\": 1299.99,\n  \"description\": \"High-performance laptop\"\n}"
+            },
+            "url": {"raw": "http://localhost:8081/api/items", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "items"]}
+          }
+        },
+        {
+          "name": "2. Create Supplier - Tech Corp",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tech Corp\",\n  \"contact\": \"+1-555-0123\",\n  \"location\": \"San Francisco, CA\",\n  \"notes\": \"Primary supplier\"\n}"
+            },
+            "url": {"raw": "http://localhost:8082/api/suppliers", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "suppliers"]}
+          }
+        },
+        {
+          "name": "3. Purchase - Add 50 Items",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"PURCHASE\",\n  \"date\": \"2024-11-16T10:00:00\",\n  \"quantity\": 50,\n  \"itemId\": 1,\n  \"supplierId\": 1,\n  \"remarks\": \"Stock replenishment\"\n}"
+            },
+            "url": {"raw": "http://localhost:8083/api/transactions", "protocol": "http", "host": ["localhost"], "port": "8083", "path": ["api", "transactions"]}
+          }
+        },
+        {
+          "name": "4. Sale - Remove 20 Items",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"SALE\",\n  \"date\": \"2024-11-16T14:00:00\",\n  \"quantity\": 20,\n  \"itemId\": 1,\n  \"supplierId\": 1,\n  \"remarks\": \"Corporate order\"\n}"
+            },
+            "url": {"raw": "http://localhost:8083/api/transactions", "protocol": "http", "host": ["localhost"], "port": "8083", "path": ["api", "transactions"]}
+          }
+        },
+        {
+          "name": "5. Verify Item Quantity (Should be 130)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8081/api/items/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "items", "1"]}
+          }
+        },
+        {
+          "name": "6. View All Transactions for Item",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8083/api/transactions/item/1", "protocol": "http", "host": ["localhost"], "port": "8083", "path": ["api", "transactions", "item", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cleanup - DELETE Operations (RUN LAST)",
+      "item": [
+        {
+          "name": "Delete Item",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {"raw": "http://localhost:8081/api/items/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "items", "1"]}
+          }
+        },
+        {
+          "name": "Delete Supplier",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {"raw": "http://localhost:8082/api/suppliers/1", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "suppliers", "1"]}
+          }
+        }
+      ]
+    }
+  ]
+}
